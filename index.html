@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickList</title>
+  <meta name="theme-color" content="#2368d1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" aria-labelledby="app-title">
+    <header class="app-header">
+      <h1 id="app-title">QuickList</h1>
+      <p class="subtitle">A simple checklist for today.</p>
+    </header>
+
+    <form id="item-form" class="add-form">
+      <label class="sr-only" for="item-input">New checklist item</label>
+      <input id="item-input" name="item" type="text" autocomplete="off" placeholder="What needs doing?" maxlength="240">
+      <button type="submit">Add</button>
+    </form>
+
+    <section class="list-section" aria-labelledby="list-heading">
+      <div class="list-toolbar">
+        <h2 id="list-heading">Checklist</h2>
+        <button id="clear-completed" class="secondary-button" type="button">Clear completed</button>
+      </div>
+      <p id="remaining-count" class="count" aria-live="polite">0 items remaining</p>
+      <ul id="checklist" class="checklist" aria-label="Checklist items"></ul>
+      <p id="empty-state" class="empty-state">Your checklist is empty. Add an item to get started.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {
+          // The checklist remains fully usable if registration is unavailable.
+        });
+      });
+    }
+  </script>
+</body>
+</html>
